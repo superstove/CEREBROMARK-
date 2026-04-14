@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Attendance Monitoring System</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&
+    family=Silkscreen:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  <script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=UYBuVL8a8fxUANqMTJMoXVTk62yofL1AC8T_VC6dLLhYvxSXwIG8JQDteymUwtw0v6U4w5cOCQYB7iqTJ2zR3X1Bw2Jsk2l3A5S9c9Iv1swoZjth79ZW4SJ-0q1-el_oaE13px6ls73KchdOQYE4WjfCcpPfeFE_Plj9WlVBesgb3lQ2PDwhAqwa-n7nylcLCGus_8RPO-u2oEJcDVYvNyznhtrAGuqCWRoSciyAsH5kCx8OxxTc5nWpAe8ivnfx5RvxdQIEeX4IZOKgJaB0WKQJcHHVoS_dhlYhhmmDAknkIXkXr7t9y3CBmdRdXN6nOBjPfg4dBO6t7TvMMXUWbOlsz5mJ7kp3K0m97S60hGbysXyg4QDOV5Zl52jSk5SAkaiu7NA38Hw_9so0Nri4BFWY-byJbofNSwtnNmADeVEHYpWnPpcOkqfn9rfJmbRz6oZCeTtJotOxbeHL-KXjwTfm1Rq_aIg1jochCAWHZUKUUBdI7yVTXeXuZjRLFPgPV9JMnVd6HxDKvaqjxAbLCjMazVsXzgwuBSIXcgCkZP-a2TFhNNwNpcIlkXUEZxyTjFKwHjSSAH0uLz_mZzfLDw1_QdN9KEctzMfJ8iphNGyln3kfgBArm-y4P4x2Lr1y5Q4egL_Bwv6OA3D-PQ5IRBOwR7wFX2Nr-MLmmEiKx_OvSIVweAHVeXv1S66un3IDbFUjGkV3RQVc8xEDMHvk0aTkmCexkEKleeSPSdItO0fWHNFXravbdHyFmmkckXYTCtl4v9YqGPun1885nlLahu-RvTlepxqi_M74nLE5YxGAwQZGJpbAjSWG4D3FaBZCtl-i8jrkN6q23v0k5PSl1dasmey6Ez8bJjkb7cw6TZYZsQsxIP6PPZdES0IddrmSQTT9ch1jLXYsa1tIM_727ABlRPUUtPCqnSvK2rx95Ql1ECRhiLRFVpiqbvbaNqXnZolLuviDJ57Nkxq-Ni0dpv2VduvreNP1_KzIpxFLTXXdoJoYZSlFMIAOoHlKuUKw-XhrifyMWNyqp2kRHvmbkw3mlezvG_OU340FnaUHBbd79inbE-iui3YW4Y-uq0CNPkDY2T4BMP7se96JSZyEX8CHgxSBBYiwpFrEx8ohLzlO85WdN3r_ulVvl1DWFa0i9iptYyA6yk4n1e2j2HEe0deZGwRJR05IPjEff2bp0nYjLvee2wXCmO1Tn_ym2GFtOXC4V6NJz-TP5aM13DzbvXfypPdeJyeDQiRkkZ62GjWpAZjNQlvmOJCSdUEWL8lWe1pmxIEuJFMnmNReQorI8QM98LCrJZNvJqw77pH_jnA5k3l-M7Aefh_qGFmtNg5zaNgi2WKn6r6GbbORXezFcwn09zHa7HcDsuRbxAkD6lPCtuTrmq-RP2Ubsfk1-gv94-2DC_ADWw0ikgWbrJ6hAeOfBpmdudCJ9LVdz1nzWPKt9va6m-e3t63fO2QzYOIM70OZFm2pjBUohEAtltOQqzYaP7ObmtELK2gtRQWYaglkKW92OeQnf69MmPDST886kqc_wMIrupIBDA3QF_RC-M0Dk--4mkfGU4suQ39M3oAZzF-Oui1kjSnVGephZ8NtNogRqWzcKL5FrFguzkC0u4URhauw_Zq_c6xfJ56hlyBnV8Ti6XlkKmphHe9wuaNginWQuiiGVQ4Iwz7hVVGRDA" nonce="0ef268b21eb7013d3af3c030566a0884" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://me.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9tYWlsLWF0dGFjaG1lbnQuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2F0dGFjaG1lbnQvdS8wLz91aT0yJmlrPTNjODAyOWQ3YjImYXR0aWQ9MC4xJnBlcm1tc2dpZD1tc2ctZjoxODA3NDY5MzAxNDg3ODU4NDgzJnRoPTE5MTU2YmMwZDk5YjczMzMmdmlldz1hdHQmZGlzcD1zYWZlJnJlYWxhdHRpZD1mX2x6djRwdmt1MSZzYWRkYmF0PUFOR2pkSl9mc3l6NVdWdS1lX1I5ZlN5NWpYUm1Zd1pVdGxLYk5BbjFqVGZQNGhVbWtmOVJ2TnhNMXpsRUxvclVNUElsaVVwSFZYQXZrOVlmTjJreWg4WkJIVEZIZDE0NjQ1WWVXdzM0UnBsQUNwUEpkZ1QzWEZzOUVldWFrYW1KYXZWb3VjbGR5eFg2eDhnNWVQTDhiM054eUk0Qk1iM25aVlYyY1Q2b1RpaVRiZFluNzhEX19aMmZ2SFpWWHpPNzdzc0F2M2tNdUVKOUZwTFRLREZoal9vcWxSMGtDWGw3ajkwUzFfalBfenJzWTJ6bXE0RmVZOGgyU2NQNl81Q0ZwYTEwOEIwWUxfWG5ES3R1Q3NSUExiNDVXUWtjTnNsY0NMUDZsU1VxMG1RT0JzTzR6VlZ0R09HMjNTbjNYVVczbjM4V01XdzNJQ0djeXpCVy04c0RIUl9oQjdCMTN1bjc4c1p0SS00WnNkS0RoT3hlOEdsNWFLdWxzdTN1Vzg4cDUyQ0pBRDRFNUxES0VCZDVtc3lGU0dBamRQTlMydEQwM3JmMktERzc4OVAzVFlnNTJyT1RBcGlfOFo2UDc5dGNlMnQ3dFZzNUtqcmxkY1FOMm5udmhjMnVadG4xWS0tVW9oaS1BQnU3T1hUUXBYS1ZEVU5WODd1cVBHaVRmSjFBU1N5M3c1ZmtCUjhpZlFJZTVjQXV2MlBNSVlTSF9VMjVUVW9WWHN6VDAtUU9ldnBsSWhvY2I5T1l6S3NCME5vUmp3cm9tcmFReWpjMFE0Mm9MTUVNaVlxTlNrcjVTaGxDM25uMWRmZjNfbk85d3RCTkdCcXp1VF9WOHl5d09fYTBJdHl1X2NaeUxsQjJ6QUpmSGc1QzA3NmNlekZwaldVSDFrcFo5QmxoR2o3azh6aExjclNqYld4SEZVaHd0Vk1mUHh0VVV4aVBuY2MtZk5YeE0tSlE3LU5tX19LTTVFZkdsYVJacTNhQTZjU3MtT0VUUGRJRDZJTkZuSjVCN3lybHpOZE04N2hDTWQzV0lXOC1sMjQySTJhNHZCZEJkTVNJUUtLUGEyVEZmTEZOSEhlWEhFX052eGZGYnR2QXlQRkJQcDlVV0NHSXhvYVpIN2FHa2NBb2o2VWxuYk5iRUtkT0NBTkEwNkpaSHIwMkNQTUkzR05tR3VEeVRlZGRRTlFDUjF3bGpHUkJQX1REUjN4Wk5GemFZb0FzRVQ0VkRJb08zeWYxRzd4c1Y1cnMyaTdiTjVtNWVEajlMb3NyNmRrcEF6ZF9WQlFGcHZfVndfS21hTWFlMmFMX080SUs2Q3pFQ01sQ3drOEpjT0FYeGdTQlNITGpLLUhVa2RFRXJqbEVhcFhBOXY2Q3FuOXd5aUo0Q09pbA"/></head>
+  <body>
+    <header>
+      <h1 class="title">ATTENDENCE MONITORING SYSTEM &#128203;</h1>
+    </header>
+
+    <div class="controls">
+      <div class="dropdowns">
+        <label for="year">Select Year:</label>
+        <select id="year">
+          <option value="1">2021-25</option>
+          <option value="2">2022-26</option>
+          <option value="3">2023-27</option>
+          <option value="4">2024-28</option>
+        </select>
+
+        <label for="department">Select Department:</label>
+        <select id="department">
+          <option value="cs">Computer Science</option>
+          <option value="ai">Artificial Intelligence</option>
+          <option value="eee">Electrical & Electronics Engineering</option>
+          <option value="mech">Mechanical Engineering</option>
+          <option value="ec">Electronics and Communication</option>
+          <option value="rb">Robotics and Automation</option>
+          <option value="civil">Civil Engineering</option>
+        </select>
+      </div>
+
+      <div class="buttons">
+        <div>
+          <button class="start" id="Start_b"><span>START</span></button>
+          <script>
+            document.getElementById('Start_b').addEventListener('click', () => {
+                fetch('/st_inf', {
+                    method: 'POST'
+                })
+                .then(response => {
+                    if (response.ok) {
+                        console.log('Function executed successfully');
+                    } else {
+                        console.error('Function execution failed');
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+            });
+        </script>
+        </div>
+        <div>
+          <button class="stop" id="End_b"><span>STOP</span></button>
+          <script>
+            document.getElementById('End_b').addEventListener('click', () => {
+                fetch('/ed_inf', {
+                    method: 'POST'
+                })
+                .then(response => {
+                    if (response.ok) {
+                        console.log('Function executed successfully');
+                    } else {
+                        console.error('Function execution failed');
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+            });
+        </script>
+        </div>
+        <div>
+          <button class="stop" id="clr_csv"><span>CLEAR</span></button>
+          <script>
+            document.getElementById('clr_csv').addEventListener('click', () => {
+                fetch('/clear_csv', {
+                    method: 'POST'
+                })
+                .then(response => {
+                    if (response.ok) {
+                        console.log('Function executed successfully');
+                    } else {
+                        console.error('Function execution failed');
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+            });
+        </script>
+        </div>
+        
+        
+        
+      </div>
+    </div>
+
+    <div class="scrolling-section">
+      <table id="csvTable">
+        <thead>
+          <tr>
+              <!-- Headers will be populated here -->
+          </tr>
+      </thead>
+      <tbody>
+          <!-- Data will be populated here -->
+      </tbody>
+      </table>
+      <script>
+
+        function fetchCSV() {
+            fetch('/get_csv')
+                .then(response => response.text())
+                .then(data => {
+                    const rows = data.split('\n').filter(row => row);
+                    const table = document.getElementById('csvTable');
+                    const thead = table.querySelector('thead');
+                    const tbody = table.querySelector('tbody');
+                    
+                    // Clear existing table content
+                    thead.innerHTML = '';
+                    tbody.innerHTML = '';
+                    
+                    // Create table headers
+                    const headers = rows[0].split(',');
+                    let theadHtml = '<tr>';
+                    headers.forEach(header => {
+                        theadHtml += `<th>${header}</th>`;
+                    });
+                    theadHtml += '</tr>';
+                    thead.innerHTML = theadHtml;
+
+                    // Create table rows
+                    rows.slice(1).forEach(row => {
+                        const cells = row.split(',');
+                        let rowHtml = '<tr>';
+                        cells.forEach(cell => {
+                            rowHtml += `<td>${cell}</td>`;
+                        });
+                        rowHtml += '</tr>';
+                        tbody.innerHTML += rowHtml;
+                    });
+                })
+                .catch(error => console.error('Error fetching CSV:', error));
+        }
+
+        // Fetch CSV data every 5 seconds
+        setInterval(fetchCSV, 5000);
+        
+        // Initial fetch
+        fetchCSV();
+    </script>
+    </div>
+    
+      <div class="floating-video">
+        <div class="video-preview">
+          <img src="{{ url_for('video_feed') }}"> 
+        </div>
+      </div>
+    
+    
+  </body>
+</html>
+<style>
+  .start,
+.start *,
+.start :after,
+.start :before,
+.start:after,
+.start:before {
+  border: 0 solid;
+  box-sizing: border-box;
+}
+.start {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: button;
+  background-color: #000;
+  background-image: none;
+  color: #fff;
+  cursor: pointer;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif,
+    Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+  font-size: 100%;
+  font-weight: 900;
+  line-height: 1.5;
+  margin: 0;
+  -webkit-mask-image: -webkit-radial-gradient(#000, #fff);
+  padding: 0;
+  text-transform: uppercase;
+}
+.start:disabled {
+  cursor: default;
+}
+.start:-moz-focusring {
+  outline: auto;
+}
+.start svg {
+  display: block;
+  vertical-align: middle;
+}
+.start [hidden] {
+  display: none;
+}
+.start {
+  border-radius: 99rem;
+  border-width: 2px;
+  overflow: hidden;
+  padding: 0.8rem 3rem;
+  position: relative;
+}
+.start span {
+  mix-blend-mode: difference;
+}
+.start:before {
+  background: #fff;
+  content: "";
+  display: block;
+  height: 100%;
+  left: -100%;
+  position: absolute;
+  top: 0;
+  transform: skew(0deg) translateX(-20%);
+  transition: transform 0.2s ease;
+  width: 120%;
+}
+.start:hover:before {
+  transform: skew(45deg) translateX(75%);
+}
+
+.stop,
+.stop *,
+.stop :after,
+.stop :before,
+.stop:after,
+.stop:before {
+  border: 0 solid;
+  box-sizing: border-box;
+}
+.stop {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: button;
+  background-color: #000;
+  background-image: none;
+  color: #fff;
+  cursor: pointer;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif,
+    Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+  font-size: 100%;
+  font-weight: 900;
+  line-height: 1.5;
+  margin: 0;
+  -webkit-mask-image: -webkit-radial-gradient(#000, #fff);
+  padding: 0;
+  text-transform: uppercase;
+}
+.stop:disabled {
+  cursor: default;
+}
+.stop:-moz-focusring {
+  outline: auto;
+}
+.stop svg {
+  display: block;
+  vertical-align: middle;
+}
+.stop [hidden] {
+  display: none;
+}
+.stop {
+  border-radius: 99rem;
+  border-width: 2px;
+  overflow: hidden;
+  padding: 0.8rem 3rem;
+  position: relative;
+}
+.stop span {
+  mix-blend-mode: difference;
+}
+.stop:before {
+  background: #fff;
+  content: "";
+  display: block;
+  height: 100%;
+  left: -100%;
+  position: absolute;
+  top: 0;
+  transform: skew(0deg) translateX(-20%);
+  transition: transform 0.2s ease;
+  width: 120%;
+}
+.stop:hover:before {
+  transform: skew(45deg) translateX(75%);
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+header {
+  background-color: #008081;
+  color: white;
+  padding: 10px 0;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+  font-family: "Roboto", sans-serif;
+  font-weight: 500px;
+}
+.controls {
+  margin: 20px auto;
+  width: 80%;
+  max-width: 1000px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dropdowns {
+  display: flex;
+  gap: 15px;
+}
+
+label {
+  margin-right: 5px;
+}
+
+select {
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #008081;
+  color: rgb(51, 51, 51);
+  font-size: 14px;
+}
+
+.buttons {
+  display: flex;
+  gap: 25px;
+  margin-left: 100px;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.scrolling-section {
+  margin-left: 100px;
+
+  width: 100%;
+  max-width: 800px;
+  overflow-x: auto;
+  background-color: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background-color: #008081;
+  color: white;
+}
+
+tr:hover {
+  background-color: #f5f5f5;
+}
+
+.floating-video {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 400px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.floating-video .video-preview {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 18px;
+}
+
+</style>
